@@ -1,17 +1,17 @@
 # Fine-tuning GPT-2 on the SOLIDWORKS manual
 
-Fine-tunes GPT-2 (124M) with LoRA on the text of the *Introducing SOLIDWORKS* manual, to see how much a small language model picks up about a CAD tool from a single document.
+Fine-tunes GPT-2 (124M) with LoRA on the text of the *Introducing SOLIDWORKS* manual as an exercise. 
 
 ## Data
 
-The training text is Dassault Systèmes' [Introducing SOLIDWORKS](https://files.solidworks.com/pdf/introsw.pdf) manual.
+The training text is Dassault Systèmes [Introducing SOLIDWORKS](https://files.solidworks.com/pdf/introsw.pdf) manual.
 
 To recreate the data:
 
 1. Download the PDF and extract its text into `sw_manual.txt`.
 2. Run `txtfile_filter.py`, which removes lines containing only a page number and writes `sw_manual_filtered.txt`.
 
-The filtered text is about 24.5k GPT-2 tokens. The first 80% is used for training and the last 20% for validation.
+The filtered text is about 24.5k GPT-2 tokens. 80% used for training, 20% for validation.
 
 ## Fine-tuning
 
@@ -37,17 +37,16 @@ Sample output after training, for the prompt "A solidworks assembly can be creat
 >
 > A new symbol must be created for every line of code that starts with a new line. ...
 
-The model picks up the manual's structure (method lists, "See the sections ..." references), but the content drifts away from SOLIDWORKS. With about 20k training tokens, validation loss levels off around 5.4.
+The model picks up the manual's structure (method lists, "See the sections ..." references), but the content drifts away from SOLIDWORKS.
 
-## Running it
+## Run
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Open `gpt2_finetune.ipynb` (written for Google Colab with a GPU) and place `sw_manual_filtered.txt` next to it.
+Open `gpt2_finetune.ipynb` (written for Google Colab with a GPU) and upload `sw_manual_filtered.txt`.
 
-## Next steps
+## Future Work
 
-- Train on more SOLIDWORKS documentation to see whether the output stays on topic
-- Compare against full fine-tuning and a larger GPT-2
+- Compare against full fine-tuning and a larger GPT-2.
